@@ -1,11 +1,6 @@
-def drawSerp(dept = 10, drawChar = ".", lastLine = []):
-	if dept:
-		newLine = []
-		for x in xrange(len(lastLine)+1):
-			if x == 0 or x == len(lastLine) :
-				newLine.append(1)
-			else :
-				newLine.append(lastLine[x-1]+lastLine[x])
-		print "%s".rjust((dept+1)*len(drawChar)) % (" "*len(drawChar)).join(map(lambda x: drawChar if x%2 else " "*len(drawChar),newLine))
-
-		drawSerp(dept-1, drawChar, newLine)
+def drawSerp(dept=32, drawChar='*', lastLine=[]):
+	if not dept: return
+	newLine = [1 if x in (0,len(lastLine)) else lastLine[x-1]+lastLine[x] for x in range(len(lastLine)+1)]
+	gap = ' '*len(drawChar)
+	print(gap*(dept-1) + gap.join(drawChar if v%2 else gap for v in newLine))
+	drawSerp(dept-1, drawChar, newLine)
